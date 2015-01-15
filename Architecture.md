@@ -13,7 +13,9 @@ Ethereumjs-lib implements most everything covered in the yellow paper. Above are
 * keeps track of meta information
 
 
-# Merkle-Patricia-Trie Checkpoints; What we want
+# Merkle-Patricia-Trie Checkpointing
+
+For an overview on how to use merkle tries see this post. For ethereum we need a checkpoint mechanism. If you are familiar with git you can think of checkpoint as commits. After you make a checkpoint then make some more changes to the trie you should be able to revert back to the checkpoint you made. Ideally we should be able to do the something like the following. 
 
 ```javascript
 var trie = new Trie();  
@@ -26,9 +28,15 @@ trie.checkpoint();
 trie.revert(); //at the same state we started
 ```  
 
+This mechanism is used in Ethereum when processing contracts. 
+
 ![](https://i.imgur.com/nWt2fJV.jpg)  
 
+Above is the sequence diagram for a contract. Each time the contract make a call to another contract it needs to create a checkpoint. If the contract errors the state trie needs to be reverted to the point it was at before the contract was running.
+ 
 ![](https://i.imgur.com/daGwDJi.png)
+
+The Trie accomplishes this by creating a cache and only storing to that cache after a checkpoint is made. When more checkpoints are created the current root of the trie is push to a checkpoint array. On each revert the previous root is poped from the checkpoint array and is set a the currect root. After each commit the penultimate element of the checkpoint array is removed.   
 
 ![](https://i.imgur.com/I9ScT1J.png)  
 
