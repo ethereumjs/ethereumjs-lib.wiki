@@ -34,6 +34,7 @@ trie.revert(); //at the same state we started```
 ![](https://i.imgur.com/daGwDJi.png)
 
 ![](https://i.imgur.com/I9ScT1J.png)  
+
 We try to encapsulate everything that manipulates the stateTrie in these functions.  
 Runblock takes a block, root, cb
 
