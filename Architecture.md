@@ -98,7 +98,9 @@ network.on('shh.status', function (status, peer) { });
 
 ![](https://i.imgur.com/Rs1zftT.png)  
 
-![](https://i.imgur.com/6X5pXze.png)   
 since ethereumjs-lib implements everything that is in the yellow paper, node-ethereum does everything else. It takes care of setting up and initiating all the underlying modules. 
+
+![](https://i.imgur.com/6X5pXze.png)   
+
 
 
