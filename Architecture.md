@@ -1,33 +1,30 @@
 ![](https://i.imgur.com/8rRNz8V.png)
 
-Ethereumjs-lib implements most everything covered in the yellow paper. Here are the core modules.  Tries, RLP and secp256k1 were implemented for  Ethereum but are independent modules. Blooms are also a candidate for separation. The general pattern to follow is to implement everything together then pull out the modules that could be used independently as needed.
-
-
-![](http://24.media.tumblr.com/7c828dd2bb44f0f48e22e9a350f2c112/tumblr_n6hqg5gtX61s373hwo1_500.gif)  
-
-And there are only going to be more things added in the future.  So I think its fairly important to have a good structure to build form.
+Ethereumjs-lib implements most everything covered in the yellow paper. Above are the core modules.  Tries, RLP and secp256k1 were implemented for  Ethereum but are independent modules. Blooms are also a candidate for separation. The general pattern to follow is to implement everything together then pull out the modules that could be used independently as needed.
 
 ![](https://i.imgur.com/GfvykLA.png)
-Scema Definition Provide
+`Block`, `Blockheader` `Transaction`, `Account`, are Schema Modules. In general they provide  
 * Basic Validation, Don’t Validate Against the state
 * Serialization
 * an easy to access different properties of each object
 
-Blockchain is kinda like an ORM, 
+`Blockchain` is kinda like an ORM, 
 * provides lookup operation for blocks.
 * keeps track of meta information
 
 
 # Merkle-Patricia-Trie Checkpoints; What we want
 
-```var trie = new Trie();
-trie.checkpoint();  
-  //save some stuff   
+```javascript
+var trie = new Trie();  
+trie.checkpoint();    
+  //save some stuff     
   trie.checkpoint();   
-    //save more stuff   
+    //save more stuff     
     ….   
-  trie.revert();   
-trie.revert(); //at the same state we started```  
+  trie.revert();    
+trie.revert(); //at the same state we started
+```  
 
 ![](https://i.imgur.com/nWt2fJV.jpg)  
 
