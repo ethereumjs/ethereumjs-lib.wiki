@@ -1,0 +1,3 @@
+![](https://i.imgur.com/8rRNz8V.png)
+
+Ethereumjs-lib implements most everything covered in the yellow paper. Here are the core modules.  Tries, RLP and secp256k1 were implemented for  Ethereum but are independent modules. Blooms are also a candidate for separation. The general pattern to follow is to implement everything together then pull out the modules that could be used independently as needed.
