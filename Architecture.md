@@ -34,9 +34,26 @@ This mechanism is used in Ethereum when processing contracts.
 
 Above is the sequence diagram for a contract. Each time the contract make a call to another contract it needs to create a checkpoint. If the contract errors the state trie needs to be reverted to the point it was at before the contract was running.
  
+The Trie accomplishes this by creating a cache and only storing to that cache after a checkpoint is made. When more checkpoints are created the current root of the trie is push to a checkpoint array.
 ![](https://i.imgur.com/daGwDJi.png)
 
-The Trie accomplishes this by creating a cache and only storing to that cache after a checkpoint is made. When more checkpoints are created the current root of the trie is push to a checkpoint array. On each revert the previous root is poped from the checkpoint array and is set a the currect root. After each commit the penultimate element of the checkpoint array is removed.   
+ On each revert the previous root is poped from the checkpoint array and is set a the currect root. After each commit the penultimate element of the checkpoint array is removed. 
+Here is pseudocode
+```javascript
+trie._checkpoints = []
+trie._cache = new Trie();
+
+//to create a checkpoint
+trie._checkpoints.push(trie._cache.root)
+
+//to revert a checkpoint
+trie._cache.root = trie._checkpoints.pop()
+
+
+//to commit a checkpoint
+var root = trie._checkpoints.pop()
+trie._checkpoints[trie._checkpoints.length - 1] = root;
+```
 
 ![](https://i.imgur.com/I9ScT1J.png)  
 
