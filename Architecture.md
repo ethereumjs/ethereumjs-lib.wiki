@@ -1,8 +1,10 @@
-![](https://i.imgur.com/8rRNz8V.png)
+# Ethereumjs-lib Architecture
+
+![Imgur](http://i.imgur.com/hHA7wbo.png?1)
 
 Ethereumjs-lib implements most everything covered in the yellow paper. Above are the core modules.  Tries, RLP and secp256k1 were implemented for  Ethereum but are independent modules. Blooms are also a candidate for separation. The general pattern to follow is to implement everything together then pull out the modules that could be used independently as needed.
 
-![](https://i.imgur.com/GfvykLA.png)
+![Imgur](http://i.imgur.com/GH4r3KH.png?1)   
 `Block`, `Blockheader` `Transaction`, `Account`, are Schema Modules. In general they provide  
 * Basic Validation, Don’t Validate Against the state
 * Serialization
@@ -35,7 +37,8 @@ This mechanism is used in Ethereum when processing contracts.
 Above is the sequence diagram for a contract. Each time the contract make a call to another contract it needs to create a checkpoint. If the contract errors the state trie needs to be reverted to the point it was at before the contract was running.
  
 The Trie accomplishes this by creating a cache and only storing to that cache after a checkpoint is made. When more checkpoints are created the current root of the trie is push to a checkpoint array.
-![](https://i.imgur.com/daGwDJi.png)
+
+![](http://i.imgur.com/inwmpXh.png?1)
 
  On each revert the previous root is poped from the checkpoint array and is set a the currect root. After each commit the penultimate element of the checkpoint array is removed. 
 Here is pseudocode
@@ -56,7 +59,8 @@ var root = trie._checkpoints.pop()
 trie._checkpoints[trie._checkpoints.length - 1] = root;
 ```
 
-![](https://i.imgur.com/I9ScT1J.png)  
+# Updating the Sate Overview
+![](http://i.imgur.com/i6YGLo7.png?1)
 
 We try to encapsulate everything that manipulates the state trie in the VM functions.  
 
@@ -86,17 +90,21 @@ We try to encapsulate everything that manipulates the state trie in the VM funct
 * make calls back to runCal
 * exposes a onStep hook
 
-![](https://i.imgur.com/phPBfRa.jpg)  
+# Networking 
+![](http://i.imgur.com/BsC8N6i.jpg?1) 
 
-### Network 
+
 Ethereum uses the DEVp2p protocol for it's network. The protocols supports any number of subprotocols. The networking modules handles this by loading subprotocol definitions. The ablity to load definitions at run time allow third party protocols to reuse the p2p network.
 
-![](https://i.imgur.com/Rs1zftT.png)  
+# node-ethereum Overview  
 
+![](http://i.imgur.com/pZDiwmY.png?1)
 
 since ethereumjs-lib implements everything that is in the yellow paper, node-ethereum does everything else. It takes care of setting up and initiating all the underlying modules. 
 
-![](https://i.imgur.com/6X5pXze.png)   
+# node-ethereum services
+
+![](http://i.imgur.com/CI9et7G.png?1)
 
 Node-ethereum provides several services
 * networking
