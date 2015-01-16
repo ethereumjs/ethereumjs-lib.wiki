@@ -6,7 +6,7 @@
 
 ![Imgur](http://i.imgur.com/GH4r3KH.png?1)   
 [`Block`](https://github.com/ethereum/ethereumjs-lib/blob/master/docs/block.md), [`Blockheader`](https://github.com/ethereum/ethereumjs-lib/blob/master/docs/block.md#blockheader), [`Transaction`](https://github.com/ethereum/ethereumjs-lib/blob/master/docs/transaction.md), [`Account`](https://github.com/ethereum/ethereumjs-lib/blob/master/docs/account.md) are Schema Modules. In general they provide  
-* Basic Validation, Don’t Validate Against the state
+* Basic Validation, doesn't Validate Against the state
 * Serialization
 * an easy to access different properties of each object
 
