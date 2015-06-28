@@ -20,11 +20,6 @@ ethereumjs-lib@0.4.0
 ├─┬ JSONStream@0.10.0
 │ ├── jsonparse@0.0.5
 │ └── through@2.3.7
-├─┬ memdown@0.10.2
-│ ├─┬ abstract-leveldown@0.12.4
-│ │ └── xtend@3.0.0
-│ ├── inherits@2.0.1
-│ └── ltgt@1.0.2
 ├─┬ merkle-patricia-tree@1.0.1
 │ ├─┬ level-ws@0.0.0
 │ │ ├─┬ readable-stream@1.0.33
